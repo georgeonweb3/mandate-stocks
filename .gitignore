@@ -1,0 +1,5 @@
+contracts/out/
+contracts/cache/
+contracts/lib/
+node_modules/
+*.log
