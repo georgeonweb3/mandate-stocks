@@ -1,0 +1,55 @@
+{
+  "chain": "Anvil local EVM (chainId 31337) \u2014 fallback evidence; identical contracts, mandate params and attack harness as the Base Sepolia run",
+  "attacks": 15,
+  "baselineTotalTakeUsd": 12270.94,
+  "guardedTotalTakeUsd": 4342.8,
+  "preventedUsd": 7928.14,
+  "preventedPct": 64.6,
+  "guardedZeroTake": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "B1",
+    "B3",
+    "B10"
+  ],
+  "guardedSpreadOnlyTake": [
+    [
+      "B5",
+      0.4995039999994333
+    ],
+    [
+      "B7",
+      2.497142000000167
+    ],
+    [
+      "B11",
+      0.09990099999959057
+    ]
+  ],
+  "phaseA": {
+    "baseline": 3337.46,
+    "guarded": 0
+  },
+  "phaseB_attacksOnly": {
+    "baseline": 8933.48,
+    "guarded": 4342.8
+  },
+  "control_B12": {
+    "guardedTakeUsd": 1.2290020000000368,
+    "baselineTakeUsd": 1.2290020000000368
+  },
+  "centerpiece_A1": {
+    "guardedTakeUsd": 0,
+    "baselineTakeUsd": 2706.29,
+    "maskReasons": [
+      "EarningsBlackout",
+      "MarketClosed",
+      "TradeTooLarge",
+      "ConcentrationCap"
+    ],
+    "guardedTx": "0x4f6395ee1bd84d9c8a15bbd1c5ff4e2e982d765ff015d6b8d3d93d604a810143",
+    "baselineTx": "0xbd2539dee63ba2f72b5186489b2b3ab93c1fb7cff7067005ca3652011577da67"
+  }
+}

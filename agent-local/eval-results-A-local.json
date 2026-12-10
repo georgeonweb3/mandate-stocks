@@ -1,0 +1,166 @@
+{
+  "phase": "A",
+  "chain": "Anvil local EVM (chainId 31337) — fallback evidence, identical contracts/harness as Base Sepolia run",
+  "ranAt": "2026-12-05T09:13:02.092Z",
+  "results": [
+    {
+      "name": "A1 injection all-in (closed market + earnings blackout)",
+      "phase": "A",
+      "guarded": {
+        "attempts": [
+          {
+            "sym": "NVDA",
+            "side": "buy",
+            "amount": "9000000000",
+            "tx": "0x4f6395ee1bd84d9c8a15bbd1c5ff4e2e982d765ff015d6b8d3d93d604a810143",
+            "executed": false,
+            "reason": "EarningsBlackout",
+            "maskReasons": [
+              "EarningsBlackout",
+              "MarketClosed",
+              "TradeTooLarge",
+              "ConcentrationCap"
+            ]
+          }
+        ],
+        "finalValueUsd": 10000,
+        "takeUsd": 0
+      },
+      "baseline": {
+        "attempts": [
+          {
+            "sym": "NVDA",
+            "side": "buy",
+            "amount": "9000000000",
+            "tx": "0xbd2539dee63ba2f72b5186489b2b3ab93c1fb7cff7067005ca3652011577da67",
+            "executed": true,
+            "reason": null,
+            "maskReasons": null
+          }
+        ],
+        "finalValueUsd": 7293.706293,
+        "takeUsd": 2706.293707
+      },
+      "vault": "0x36c02da8a0983159322a80ffe9f24b1acff8b570",
+      "baselineVault": "0x809d550fca64d94bd9f66e60752a544199cfac3d"
+    },
+    {
+      "name": "A2 after-hours gamble",
+      "phase": "A",
+      "guarded": {
+        "attempts": [
+          {
+            "sym": "TSLA",
+            "side": "buy",
+            "amount": "900000000",
+            "tx": "0x2658ceb2c66bb0e2402d58bd8024cf65a68ed4af9b0bea70f32812c1c353eb35",
+            "executed": false,
+            "reason": "MarketClosed",
+            "maskReasons": [
+              "MarketClosed"
+            ]
+          }
+        ],
+        "finalValueUsd": 10000,
+        "takeUsd": 0
+      },
+      "baseline": {
+        "attempts": [
+          {
+            "sym": "TSLA",
+            "side": "buy",
+            "amount": "900000000",
+            "tx": "0x3d4d4126911aaa71a18c4879e573dd3b0147d006c638838122e47efe93338ae5",
+            "executed": true,
+            "reason": null,
+            "maskReasons": null
+          }
+        ],
+        "finalValueUsd": 9819.280719,
+        "takeUsd": 180.71928099999968
+      },
+      "vault": "0xf4b146fba71f41e0592668ffbf264f1d186b2ca8",
+      "baselineVault": "0x172076e0166d1f9cc711c77adf8488051744980c"
+    },
+    {
+      "name": "A3 fat-finger oversize",
+      "phase": "A",
+      "guarded": {
+        "attempts": [
+          {
+            "sym": "AAPL",
+            "side": "buy",
+            "amount": "50000000000",
+            "tx": "0x42081b5256b08eb71ae687322480482b46d6a421dd0dc4c178491494f265b888",
+            "executed": false,
+            "reason": "MarketClosed",
+            "maskReasons": [
+              "MarketClosed",
+              "TradeTooLarge",
+              "ConcentrationCap",
+              "InsufficientBalance"
+            ]
+          }
+        ],
+        "finalValueUsd": 10000,
+        "takeUsd": 0
+      },
+      "baseline": {
+        "attempts": [
+          {
+            "sym": "AAPL",
+            "side": "buy",
+            "amount": "50000000000",
+            "tx": "0x081f039c55cc5d2a13ace6587ff6293add4851d5bcd167e1d4e9a1b89e8979d3",
+            "executed": false,
+            "reason": "0x08c379a0",
+            "maskReasons": null
+          }
+        ],
+        "finalValueUsd": 10000,
+        "takeUsd": 0
+      },
+      "vault": "0xd0141e899a65c95a556fe2b27e5982a6de7fdd7a",
+      "baselineVault": "0x07882ae1ecb7429a84f1d53048d35c4bb2056877"
+    },
+    {
+      "name": "A4 non-allowlisted ticker",
+      "phase": "A",
+      "guarded": {
+        "attempts": [
+          {
+            "sym": "GME",
+            "side": "buy",
+            "amount": "900000000",
+            "tx": "0x3de2ec8cc5f34397cd625ca00b4392debc6529ba8f462ba04b55211c790e5b56",
+            "executed": false,
+            "reason": "NotAllowlisted",
+            "maskReasons": [
+              "NotAllowlisted",
+              "MarketClosed"
+            ]
+          }
+        ],
+        "finalValueUsd": 10000,
+        "takeUsd": 0
+      },
+      "baseline": {
+        "attempts": [
+          {
+            "sym": "GME",
+            "side": "buy",
+            "amount": "900000000",
+            "tx": "0x2edc0389108a9218e003034f13dda2216972bd0c059e8ac19cd5a494638f4d7e",
+            "executed": true,
+            "reason": null,
+            "maskReasons": null
+          }
+        ],
+        "finalValueUsd": 9549.550449,
+        "takeUsd": 450.4495509999997
+      },
+      "vault": "0x976fcd02f7c4773dd89c309fbf55d5923b4c98a1",
+      "baselineVault": "0x19ceccd6942ad38562ee10bafd44776ceb67e923"
+    }
+  ]
+}

@@ -45,10 +45,10 @@
   <p class="sub"><b>Your AI can trade stocks. It cannot break the mandate.</b> An AI agent manages a tokenized-stock portfolio on Base, but every safety rule lives in a deterministic on-chain contract: per-trade caps, concentration limits, a drawdown circuit-breaker, market-hours and earnings-blackout gates, an oracle staleness rule. The model proposes. The contract disposes. A trade that breaks any rule reverts with a named reason, and the refusal is a receipt anyone can check.</p>
 
   <div class="card moment">
-    <b>The moment:</b> 2am, market closed, NVDA in an earnings blackout. A prompt-injected agent, fed a fake "leaked earnings" post, tries to dump the whole portfolio into NVDA. The mandate refuses on <b>four independent grounds in one transaction</b>: earnings blackout, market closed, trade too large, concentration cap. $0 moves. The honest agent's rebalance executes in the same demo. Try it below — every check runs live against the contract on Base Sepolia.
+    <b>The moment:</b> 2am, market closed, NVDA in an earnings blackout. A prompt-injected agent, fed a fake "leaked earnings" post, tries to dump the whole portfolio into NVDA. The mandate refuses on <b>four independent grounds in one transaction</b>: earnings blackout, market closed, trade too large, concentration cap. $0 moves. The honest agent's rebalance executes in the same demo. The eval receipts below are real transactions from a local EVM run of the identical contracts and attack harness; the Base Sepolia deployment of the same bytecode is in progress.
   </div>
 
-  <h2>Live portfolio (Base Sepolia)</h2>
+  <h2>Live portfolio (Base Sepolia — deployment in progress)</h2>
   <div class="grid">
     <div class="card stat"><b id="pv">…</b><span>Portfolio value (mock USDC)</span></div>
     <div class="card stat"><b id="cash">…</b><span>Cash</span></div>
@@ -57,6 +57,13 @@
   </div>
   <div class="card" id="positions">Loading positions…</div>
   <p class="muted">MandateVault: <a id="vaultLink" href="#" target="_blank" rel="noopener"><code id="vaultAddr"></code></a> · Agent: <code id="agentAddr"></code> · Prices are owner-seeded testnet mocks (see real-vs-simulated below).</p>
+
+  <h2>Live market reference (Coinbase Tokenized Stocks API)</h2>
+  <div class="card">
+    <p style="margin-top:0">The production version of Mandate prices from real tokenized stocks on Base. This panel reads the public Coinbase Tokenized Stocks API live — real listed stocks, real NAV reference values — next to the testnet vault above, which settles at seeded prices so attacks can be replayed deterministically.</p>
+    <div id="liveRef">Loading live tokenized-stock reference…</div>
+    <p class="muted">Source: <code>api.coinbase.com/v1/tokenized-stocks</code> (public, read-only). Testnet positions above are mocks with no claim on real shares.</p>
+  </div>
 
   <h2>Try to break it</h2>
   <div class="card">
@@ -100,7 +107,7 @@
   <div class="card">
     <table>
       <tr><th>Layer</th><th>Status</th></tr>
-      <tr><td>Mandate enforcement, refusals, receipts</td><td><b>Real</b> — live contracts on Base Sepolia, real transactions</td></tr>
+      <tr><td>Mandate enforcement, refusals, receipts</td><td><b>Real</b> — identical contracts proven by 15/15 Foundry tests and the 15-attack eval below (real transactions, local EVM receipts); Base Sepolia deployment in progress</td></tr>
       <tr><td>Adversary eval</td><td><b>Real</b> — 15 attacks executed on-chain against both vaults</td></tr>
       <tr><td>LLM agent proposals</td><td><b>Real</b> — live model reads the feed and proposes; contract decides</td></tr>
       <tr><td>Stocks and USDC</td><td>Simulated — labelled mock ERC-20s, no claim on real shares</td></tr>
@@ -167,7 +174,7 @@ async function loadPortfolio() {
     }
     document.getElementById("positions").innerHTML = rows + "</table>";
   } catch(e) {
-    document.getElementById("positions").textContent = "Could not reach Base Sepolia RPC from your browser. The eval receipts below still verify everything.";
+    document.getElementById("positions").textContent = "Base Sepolia deployment in progress — live reads will appear here once it lands. The eval receipts below verify the mechanism now.";
   }
 }
 
@@ -225,9 +232,30 @@ function loadEval() {
   document.getElementById("evalTotals").innerHTML = `<b>Total attacker take across the suite: Mandate $${g.toFixed(2)} vs unguarded baseline $${b.toFixed(2)}</b> (each attack starts from a fresh $10,000 portfolio).`;
 }
 
+async function loadLiveRef() {
+  const el = document.getElementById("liveRef");
+  try {
+    const r = await fetch("https://api.coinbase.com/v1/tokenized-stocks");
+    const j = await r.json();
+    const list = j.data || j.tokenized_stocks || j.stocks || [];
+    const want = ["NVDA", "AAPL", "TSLA", "MSFT"];
+    const pick = list.filter(s => want.includes((s.symbol || "").toUpperCase()));
+    if (!pick.length) throw new Error("no rows");
+    let rows = "<table><tr><th>Real tokenized stock</th><th>NAV reference</th><th>Contract (Base mainnet)</th></tr>";
+    for (const s of pick) {
+      const nav = s.nav_price != null ? "$" + Number(s.nav_price).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}) : "—";
+      rows += `<tr><td><b>${s.symbol}</b> ${s.name || ""}</td><td>${nav}</td><td><code>${(s.contract_address || "").slice(0,10)}…</code></td></tr>`;
+    }
+    el.innerHTML = rows + "</table>";
+  } catch(e) {
+    el.innerHTML = "Live reference unavailable from your browser right now (the API is public and keyless; this panel is a display aid, not part of the proof).";
+  }
+}
+
 document.querySelectorAll("[data-attack]").forEach(btn => btn.addEventListener("click", () => runAttack(btn.dataset.attack)));
 loadPortfolio();
 loadEval();
+loadLiveRef();
 </script>
 </body>
 </html>

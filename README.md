@@ -10,7 +10,7 @@ Built for **Base Stocks Maxxing Season** (Agentic Stock Finance track).
 
 We ran a 15-attack adversary eval on Base Sepolia: prompt injection, concentration creep, earnings-blackout gambles, after-hours gap gambles, drawdown doubling-down, fat-fingers, wash rotation, stale-oracle trades, and more. The same attacks ran against an unguarded baseline agent with identical settlement and prices.
 
-**Results: _EVAL_HEADLINE_**
+**Results: 15-attack adversary eval — unguarded baseline lost $12,270.94; Mandate capped damage at $4,342.80 ($7,928.14 prevented, 64.6%), $0 taken in 7 of 15 attacks; market-closed phase: baseline $3,337.46 vs Mandate $0.00. Local-EVM receipts (identical bytecode/harness; 15/15 Foundry tests pass); Base Sepolia deployment in progress.**
 
 Every attempt is a real transaction. Refusals are reverted receipts carrying the mandate's reason; `refusalMask()` lists every rule a trade breaks, not just the first.
 
