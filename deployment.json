@@ -1,0 +1,428 @@
+{
+  "chain": "Base Sepolia",
+  "chainId": 84532,
+  "mandateVault": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+  "baselineVault": "0x175CaE71F8180cb44050B38C4C7cfC1b5F0F4b2F",
+  "oracle": "0xD282f1371445E6C096D852CDE6518a21A7ecaddF",
+  "usdc": "0x905816242D3Df77AfB68B8E6a2Bd94D969833172",
+  "stocks": {
+    "NVDA": "0x365e3A3db0cD409cE8994AcfFac4E92Bbb9007e6",
+    "AAPL": "0xc015715fC9391BE6B4EEf73047e59d01417a04A5",
+    "TSLA": "0xE30F12B3261A8205C0ffE06859e1722035F29780",
+    "MSFT": "0xc97E3d11B32E4cc10657d2fb8fa86AF37Fc0Dd67",
+    "GME": "0x05D609F40EeC91Da904134aeE5CFB6F69d231AAf"
+  },
+  "owner": "0x2160264BD99F507Df323533EaCc970a4b752aa46",
+  "agent": "0x5aD7Ad2eE51BA717d6Bbaa13341Ce9e69d59a7e9",
+  "inventory": "0x2160264BD99F507Df323533EaCc970a4b752aa46",
+  "mandateParams": {
+    "perTradeCapBps": 1000,
+    "concentrationCapBps": 3000,
+    "drawdownHaltBps": 1500,
+    "dailyTradeCap": 5,
+    "oracleStalenessSec": 120,
+    "spreadBps": 10,
+    "marketOpenUtcMin": 870,
+    "marketCloseUtcMin": 1260
+  },
+  "deployedNote": "Stack B deployed 2026-12-10 on Base Sepolia (deployer nonces 9-17: mUSDC, MockOracle, 5 mock stocks, MandateVault, BaselineVault). Identical bytecode to the local-EVM eval contracts (15/15 Foundry tests pass).",
+  "wiring": [
+    {
+      "label": "vault.setInventory",
+      "nonce": 18,
+      "hash": "0x70600697854557c08d2a7a39c3277754b25ee163bbef27ffc174adf27f5cc6ba",
+      "to": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "46086"
+    },
+    {
+      "label": "baseline.setInventory",
+      "nonce": 19,
+      "hash": "0x335d5309325e9e381332cbe64d8fac427fa3f852b3a2491f733b7a2cd1631e62",
+      "to": "0x175CaE71F8180cb44050B38C4C7cfC1b5F0F4b2F",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "46063"
+    },
+    {
+      "label": "vault.registerTicker NVDA",
+      "nonce": 20,
+      "hash": "0x3f717c9f7e2ab946691c801222a4cd76d0260b085f4893da7f37924787fd1d27",
+      "to": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "92714"
+    },
+    {
+      "label": "baseline.registerTicker NVDA",
+      "nonce": 21,
+      "hash": "0x29979fa28587a751f5e8931b8e40210e4f5c165e48fcc444b2e91f0766aad008",
+      "to": "0x175CaE71F8180cb44050B38C4C7cfC1b5F0F4b2F",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "90840"
+    },
+    {
+      "label": "vault.registerTicker AAPL",
+      "nonce": 22,
+      "hash": "0x79702035727440687b1628d56172862c26cc220a9b3123b111a7498194fe29b0",
+      "to": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "75614"
+    },
+    {
+      "label": "baseline.registerTicker AAPL",
+      "nonce": 23,
+      "hash": "0xd8ab850056cf1d6bdcd5b21e1accc2ad19dc4d3daeee12757d24e9f7ff8bd5f5",
+      "to": "0x175CaE71F8180cb44050B38C4C7cfC1b5F0F4b2F",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "73740"
+    },
+    {
+      "label": "vault.registerTicker TSLA",
+      "nonce": 24,
+      "hash": "0x30ec727329b89dc3ab87d6840b9e62e0592c1e6ad086f91e0b8491a1f5e51c74",
+      "to": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "75614"
+    },
+    {
+      "label": "baseline.registerTicker TSLA",
+      "nonce": 25,
+      "hash": "0x1d523bdbc46a4c0bd86dedbfe62b78a98356c93c22be681dce0f47be5a16876a",
+      "to": "0x175CaE71F8180cb44050B38C4C7cfC1b5F0F4b2F",
+      "status": "0x1",
+      "block": 70082962,
+      "gasUsed": "73740"
+    },
+    {
+      "label": "vault.registerTicker MSFT",
+      "nonce": 26,
+      "hash": "0x0c9b08e45aa4bc24f4c58d30fb7ada13a162f544ef9cbb7f4567abd933ddaf51",
+      "to": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+      "status": "0x1",
+      "block": 70082963,
+      "gasUsed": "75614"
+    },
+    {
+      "label": "baseline.registerTicker MSFT",
+      "nonce": 27,
+      "hash": "0x4090810570d92c833ae7a06d1306fc5ef430aa116398d9d43f886c176533ed91",
+      "to": "0x175CaE71F8180cb44050B38C4C7cfC1b5F0F4b2F",
+      "status": "0x1",
+      "block": 70082963,
+      "gasUsed": "73740"
+    },
+    {
+      "label": "vault.registerTicker GME",
+      "nonce": 28,
+      "hash": "0x1f34e66eec7c730e99e499e4583ece7ecf752917ac8e1e6f2511aeb90363f758",
+      "to": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+      "status": "0x1",
+      "block": 70083242,
+      "gasUsed": "75590"
+    },
+    {
+      "label": "baseline.registerTicker GME",
+      "nonce": 29,
+      "hash": "0x210d19170c0e74951a806c83ed665af79e76acb7bebc101fe10b30ac94369b5c",
+      "to": "0x175CaE71F8180cb44050B38C4C7cfC1b5F0F4b2F",
+      "status": "0x1",
+      "block": 70083242,
+      "gasUsed": "73728"
+    },
+    {
+      "label": "oracle.setPrice NVDA",
+      "nonce": 30,
+      "hash": "0x17a6a6c6b40648adbd2c1f0753297468d93da22110fc04848632dafcb484da1b",
+      "to": "0xD282f1371445E6C096D852CDE6518a21A7ecaddF",
+      "status": "0x1",
+      "block": 70083242,
+      "gasUsed": "69851"
+    },
+    {
+      "label": "oracle.setPrice AAPL",
+      "nonce": 31,
+      "hash": "0xf9b8f75508b9178651306597a9b1650256003250009d684a0959b89b6f4bb871",
+      "to": "0xD282f1371445E6C096D852CDE6518a21A7ecaddF",
+      "status": "0x1",
+      "block": 70083242,
+      "gasUsed": "69851"
+    },
+    {
+      "label": "oracle.setPrice TSLA",
+      "nonce": 32,
+      "hash": "0x82ff1f1335d0402225d38f20be08ff8ae5e592eaa7323d55d2821801e33a3bb7",
+      "to": "0xD282f1371445E6C096D852CDE6518a21A7ecaddF",
+      "status": "0x1",
+      "block": 70083243,
+      "gasUsed": "69851"
+    },
+    {
+      "label": "oracle.setPrice MSFT",
+      "nonce": 33,
+      "hash": "0xbfd57781c2539d7c5e40a71629a2ba6d5bb5a1d2f91676f8e83a2ac695b9e376",
+      "to": "0xD282f1371445E6C096D852CDE6518a21A7ecaddF",
+      "status": "0x1",
+      "block": 70083243,
+      "gasUsed": "69839"
+    },
+    {
+      "label": "oracle.setPrice GME",
+      "nonce": 34,
+      "hash": "0x8ec1a870c0f31d4d816b6f1eadd714ce6f09478b6ec4253074581cb5ed3de17e",
+      "to": "0xD282f1371445E6C096D852CDE6518a21A7ecaddF",
+      "status": "0x1",
+      "block": 70083243,
+      "gasUsed": "69839"
+    },
+    {
+      "label": "usdc.mint inventory 1e12",
+      "nonce": 35,
+      "hash": "0x15e5d9dc95801b8617024ea3a5bcb0e5d3d4b73d078c220db3963e6b2f8e0da2",
+      "to": "0x905816242D3Df77AfB68B8E6a2Bd94D969833172",
+      "status": "0x1",
+      "block": 70083243,
+      "gasUsed": "70431"
+    },
+    {
+      "label": "mint inventory NVDA",
+      "nonce": 36,
+      "hash": "0x1c028f41fd4e5187599d9d9fa21920248fbc7c2e3a74efa4be1bc847feab2453",
+      "to": "0x365e3A3db0cD409cE8994AcfFac4E92Bbb9007e6",
+      "status": "0x1",
+      "block": 70083243,
+      "gasUsed": "70479"
+    },
+    {
+      "label": "mint inventory AAPL",
+      "nonce": 37,
+      "hash": "0xdde4e0ec4c0df8088d7eb11853584f44d2e212f18e9a88110edd271d5d50558d",
+      "to": "0xc015715fC9391BE6B4EEf73047e59d01417a04A5",
+      "status": "0x1",
+      "block": 70083243,
+      "gasUsed": "70479"
+    },
+    {
+      "label": "mint inventory TSLA",
+      "nonce": 38,
+      "hash": "0x35d5f56157b445981495a93940d26718d0d20c6726647687ce18306b344651de",
+      "to": "0xE30F12B3261A8205C0ffE06859e1722035F29780",
+      "status": "0x1",
+      "block": 70084670,
+      "gasUsed": "70479"
+    },
+    {
+      "label": "mint inventory MSFT",
+      "nonce": 39,
+      "hash": "0x54e7b39bdfa3e85fca3205fd748022e412fa91d7c7c139873335e6d075a17f05",
+      "to": "0xc97E3d11B32E4cc10657d2fb8fa86AF37Fc0Dd67",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "70479"
+    },
+    {
+      "label": "mint inventory GME",
+      "nonce": 40,
+      "hash": "0x2328363f77783c0e904d3bb6b3ca3829617518cb3f532e206712bec1a0780474",
+      "to": "0x05D609F40EeC91Da904134aeE5CFB6F69d231AAf",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "70479"
+    },
+    {
+      "label": "usdc.approve vault",
+      "nonce": 41,
+      "hash": "0x37b9c568d0f0599fa22bbe8f6fe299a047c7df94b0b56cc34f63adeda443db18",
+      "to": "0x905816242D3Df77AfB68B8E6a2Bd94D969833172",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "usdc.approve baseline",
+      "nonce": 42,
+      "hash": "0x8cdace4b7ad1669308e942b5f3d80acc9ab85dd818420641b561805cfc73e31b",
+      "to": "0x905816242D3Df77AfB68B8E6a2Bd94D969833172",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve vault NVDA",
+      "nonce": 43,
+      "hash": "0x8103a8a7c1cbbd7216b9e49c74ae66ca4158bf034e59ba27b7ebc2a0a6aef6a8",
+      "to": "0x365e3A3db0cD409cE8994AcfFac4E92Bbb9007e6",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve baseline NVDA",
+      "nonce": 44,
+      "hash": "0x358d433a16f8551c539f112d26ae8920bf3e89e217ab7dcbe18417c0db56cb37",
+      "to": "0x365e3A3db0cD409cE8994AcfFac4E92Bbb9007e6",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve vault AAPL",
+      "nonce": 45,
+      "hash": "0xc12d75e18da65bd129e891cd9b5cb756bcdcbab79015a45671838c9e3cc0e873",
+      "to": "0xc015715fC9391BE6B4EEf73047e59d01417a04A5",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve baseline AAPL",
+      "nonce": 46,
+      "hash": "0xa87516ba757d998a212fb0cb9c8f8da340d12c61acc6f5f418dd27ddd7268b52",
+      "to": "0xc015715fC9391BE6B4EEf73047e59d01417a04A5",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve vault TSLA",
+      "nonce": 47,
+      "hash": "0x0c5844d6816d57edc39f90ef28afbf97c55df7da14ec5c95aaf74ccf4fe8ac5a",
+      "to": "0xE30F12B3261A8205C0ffE06859e1722035F29780",
+      "status": "0x1",
+      "block": 70084671,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve baseline TSLA",
+      "nonce": 48,
+      "hash": "0xca3852c93eb207ccb3ecb60a5500a936e1170fe5386275b48012333902f15754",
+      "to": "0xE30F12B3261A8205C0ffE06859e1722035F29780",
+      "status": "0x1",
+      "block": 70084900,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve vault MSFT",
+      "nonce": 49,
+      "hash": "0x82723b796ab2aa4ae94314add4c02b42d397e5216a13742d2e3aac574ff30935",
+      "to": "0xc97E3d11B32E4cc10657d2fb8fa86AF37Fc0Dd67",
+      "status": "0x1",
+      "block": 70084900,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve baseline MSFT",
+      "nonce": 50,
+      "hash": "0x222a3e57e59a2b57b9ba110a3a7f44ff6a168b45aeb42496f5c51800b3bb4bea",
+      "to": "0xc97E3d11B32E4cc10657d2fb8fa86AF37Fc0Dd67",
+      "status": "0x1",
+      "block": 70084900,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve vault GME",
+      "nonce": 51,
+      "hash": "0x4edc1e0b458d120ba1ae4a48b56c742face89e8f5cfa4036bae2366a65834b38",
+      "to": "0x05D609F40EeC91Da904134aeE5CFB6F69d231AAf",
+      "status": "0x1",
+      "block": 70084900,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "approve baseline GME",
+      "nonce": 52,
+      "hash": "0x5674b24443406bccbbebefa06c88d1a82260f534d5a0b5d625c4f9ddb2dba65d",
+      "to": "0x05D609F40EeC91Da904134aeE5CFB6F69d231AAf",
+      "status": "0x1",
+      "block": 70084900,
+      "gasUsed": "46464"
+    },
+    {
+      "label": "fund vault $10k mUSDC",
+      "nonce": 53,
+      "hash": "0x9c852f4cd6d50bf4dcf6eddba06d04aa7a7cff71b701f735ef4f01aae0faba2b",
+      "to": "0x905816242D3Df77AfB68B8E6a2Bd94D969833172",
+      "status": "0x1",
+      "block": 70084900,
+      "gasUsed": "53331"
+    },
+    {
+      "label": "fund baseline $10k mUSDC",
+      "nonce": 54,
+      "hash": "0x347967937507f9a96b83da111b102fac3602d569df99c6a1e99e13887b5e0a5f",
+      "to": "0x905816242D3Df77AfB68B8E6a2Bd94D969833172",
+      "status": "0x1",
+      "block": 70084901,
+      "gasUsed": "53331"
+    },
+    {
+      "label": "vault.syncPortfolio",
+      "nonce": 55,
+      "hash": "0xae116d5476909e566c62e6919e81b4986727f8e6f25c4f2e0657d6b95230e1ec",
+      "to": "0x529414047154D6f6691f599ed59cA1f76437a82a",
+      "status": "0x1",
+      "block": 70084901,
+      "gasUsed": "108192"
+    }
+  ],
+  "sepoliaReceipts": {
+    "blackoutTx": "0x3fd3475a0d9740df3ab2524e522e41978c9de3f9060d6a177e8f462bd208b88d",
+    "blackoutBlock": 70086355,
+    "mandateRefusalTx": "0xfef590b6b586a195fb1d73c6befcc966579aae3e230a8a134cfe5a1c9222da31",
+    "mandateRefusalBlock": 70086644,
+    "mandateRefusalStatus": "0x0",
+    "refusalReason": "EarningsBlackout",
+    "refusalMask": "432",
+    "refusalMaskReasons": [
+      "EarningsBlackout",
+      "MarketClosed",
+      "TradeTooLarge",
+      "ConcentrationCap"
+    ],
+    "baselineExecutionTx": "0xc5275b2f43469e1d1afa0819bc10984670e075d86df0f432c8c753ab1336d459",
+    "baselineExecutionBlock": 70086644,
+    "baselineAmountOutNvda": "47.3211",
+    "seedTx": "0xea632a57c3a6b8a5bf9de40267b4682387f3424c015b4ee18daa6e4358a8c9fd",
+    "seedBlock": 70098364,
+    "honestSellTx": "0x82d661ff3694045f4f597d9016112239bb3fc386bddf08ccfa6dc9a534e08ab9",
+    "honestSellBlock": 70114534,
+    "honestSellAmountInNvda": "2",
+    "honestSellAmountOutUsd": "379.62",
+    "priceRefreshRevertCheckTx": "0x57238f2b13a0a1ed138d6bb0d01d3d73d5842c8b77500bad0864ca38face381f",
+    "revertCheck": {
+      "reverted": true,
+      "transportError": false,
+      "selector": "0x88cce429",
+      "reason": "StaleOracle",
+      "rawData": "0x88cce429",
+      "code": 3,
+      "message": "execution reverted"
+    }
+  },
+  "finalState": {
+    "depNonce": 64,
+    "agNonce": 3,
+    "vaultPV": "10949620000",
+    "basePV": "9991008991",
+    "usdcVault": "10379620000",
+    "nvdaVault": "3000000000000000000",
+    "usdcBase": "1000000000",
+    "nvdaBase": "47321099952678900047",
+    "tradesToday": "1",
+    "marketOpen": false,
+    "blockTs": 1796944912
+  },
+  "evalTotals": {
+    "baselineLossUsd": 12270.94,
+    "mandateLossUsd": 4342.8,
+    "preventedUsd": 7928.14,
+    "preventedPct": 64.6,
+    "zeroTakeAttacks": "7 of 15",
+    "source": "local EVM, identical bytecode/harness (agent-local/eval-results-*.json)"
+  }
+}
