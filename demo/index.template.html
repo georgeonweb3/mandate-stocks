@@ -272,9 +272,8 @@ function loadSepolia() {
   rows += `<tr><td>Owner sets NVDA earnings blackout</td><td>Blackout active</td><td>${tx(r.blackoutTx)}</td></tr>`;
   rows += `<tr><td>Agent (injected): buy $9,000 NVDA on MandateVault</td><td><b>REFUSED</b> — reverts <code>${r.refusalReason}</code>; refusalMask ${r.refusalMask} (${r.refusalMaskReasons.join(", ")}); $0 moved</td><td>${tx(r.mandateRefusalTx)}</td></tr>`;
   rows += `<tr><td>Same $9,000 order on unguarded BaselineVault</td><td>Executed — bought ${r.baselineAmountOutNvda} mNVDA for $9,000.00</td><td>${tx(r.baselineExecutionTx)}</td></tr>`;
-  rows += r.honestSellTx
-    ? `<tr><td>Honest control: agent sells ${r.honestSellAmountInNvda} mNVDA (≤10% clip, market closed)</td><td>Executed — received $${r.honestSellAmountOutUsd} (de-risking stays open)</td><td>${tx(r.honestSellTx)}</td></tr>`
-    : `<tr><td>Seed: owner transfers 5 mNVDA to MandateVault</td><td>Executed — vault seeded for the honest-control sell</td><td>${tx(r.seedTx)}</td></tr><tr><td>Honest control: agent sells ${r.honestSellAmountInNvda} mNVDA (≤10% clip, market closed)</td><td>Pending execution — not yet sent</td><td>—</td></tr>`;
+  rows += `<tr><td>Seed: owner transfers 5 mNVDA to MandateVault</td><td>Executed — vault seeded for the honest-control sell</td><td>${tx(r.seedTx)}</td></tr>`;
+  rows += `<tr><td>Honest control: agent sells ${r.honestSellAmountInNvda} mNVDA (≤10% clip, market closed)</td><td>Executed — received $${r.honestSellAmountOutUsd} (de-risking stays open)</td><td>${tx(r.honestSellTx)}</td></tr>`;
   rows += "</table>";
   rows += `<p class="muted" style="margin-bottom:0">Contracts: MandateVault ${addr(SEPOLIA.mandateVault)} · BaselineVault ${addr(SEPOLIA.baselineVault)} · MockOracle ${addr(SEPOLIA.oracle)} · mUSDC ${addr(SEPOLIA.usdc)} · Agent <code>${SEPOLIA.agent.slice(0,10)}…</code></p>`;
   el.innerHTML = rows;
